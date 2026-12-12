@@ -1,9 +1,26 @@
+
+//Data Flow
 module mux_2x1(a,b,s,y);
   input a,b,s;
   output y;
   
  assign y = s?b:a;
 endmodule
+
+//Behavioural
+module mux(a,b,s,y);
+  input a,b,s;
+  output reg y;
+  always@(*)
+    begin
+      if (s==0)
+        y=a;
+      else
+        y=b;
+    end
+endmodule
+
+
   
 // Testbench
 module mux_2x1_tb;
