@@ -7,28 +7,6 @@ module encoder(a1,a0,y0,y1,y2,y3);
   
   endmodule;
 
-//Encoder using mux
-module mux(a,b,s,y);
-  input a,b,s;
-  output reg y;
-  always@(*)
-    begin
-      if (s==0)
-        y=a;
-      else
-        y=b;
-    end
-endmodule
-
-module encoder(a1,a0,y0,y1,y2,y3);
-  input y0,y1,y2,y3;
-  output a1,a0;
-  
-  mux m1(y1,1'b1, y3,a0);
-  mux m2(y2,1'b1, y3,a1);
-  
-endmodule
-  
 
 //Testbench
 module encoder_tb;
