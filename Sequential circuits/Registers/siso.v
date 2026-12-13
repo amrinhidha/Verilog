@@ -13,19 +13,20 @@ endmodule
 module siso(a,clk,rst,q);
   input a;
   input clk,rst;
-  output [3:0]q;
+  output q;
+  wire q0,q1,q2,q3;
 
-  d_ff d1(clk,rst,a,q[0]);
-  d_ff d2(clk,rst,q[0],q[1]);
-  d_ff d3(clk,rst,q[1],q[2]);
-  d_ff d4(clk,rst,q[2],q[3]);
+  d_ff d1(clk,rst,a,q0);
+  d_ff d2(clk,rst,q0,q1);
+  d_ff d3(clk,rst,q1,q2);
+  d_ff d4(clk,rst,q2,q);
 
 endmodule
 
 // Testbench
 module siso_tb;
   reg a,clk,rst;
-  wire [3:0]q;
+  wire q;
   siso dut(a,clk,rst,q);
   initial
   begin
